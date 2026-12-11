@@ -11,16 +11,22 @@ const obtenerGrupos = (req, res) => {
     FROM grupos g
     LEFT JOIN especialidades e
       ON g.especialidad_id = e.id
-    ORDER BY g.semestre, g.grupo
+    ORDER BY g.id
   `;
 
   conexion.query(sql, (error, resultados) => {
 
     if (error) {
+      console.error(error);
       return res.status(500).json(error);
     }
 
-    res.json(resultados);
+    console.log('TOTAL GRUPOS:', resultados.length);
+
+    res.json({
+      total: resultados.length,
+      grupos: resultados
+    });
 
   });
 
