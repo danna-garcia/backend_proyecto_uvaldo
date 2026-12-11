@@ -9,22 +9,20 @@ const obtenerGrupos = (req, res) => {
       g.grupo,
       e.nombre AS especialidad
     FROM grupos g
-    INNER JOIN especialidades e
-    ON g.especialidad_id = e.id
+    LEFT JOIN especialidades e
+      ON g.especialidad_id = e.id
+    ORDER BY g.semestre, g.grupo
   `;
 
-  conexion.query(
-    sql,
-    (error, resultados) => {
+  conexion.query(sql, (error, resultados) => {
 
-      if (error) {
-        return res.status(500).json(error);
-      }
-
-      res.json(resultados);
-
+    if (error) {
+      return res.status(500).json(error);
     }
-  );
+
+    res.json(resultados);
+
+  });
 
 };
 
